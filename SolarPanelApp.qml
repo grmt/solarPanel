@@ -26,6 +26,9 @@ App {
 	property url 	tileUrl3 : "SolarPanelTile3.qml"
 	property url 	tileUrl5 : "SolarPanelTile5.qml"
 	property url 	tileUrl6 : "SolarPanelTile6.qml"
+	property url	grafiekTileUrl : "GrafiekTile.qml"
+	property url	stroominNuTileUrl : "StroominNuTile.qml"
+	property url	stroomNuLagenTileUrl : "StroomNuLagenTile.qml"
 	property url 	tileTestUrl : "SolarPanelTestTile.qml"
 	property url 	thumbnailIcon1: "qrc:/tsc/solarPanel_graph1.png"
 	property url 	thumbnailIcon2: "qrc:/tsc/solarPanel_txt.png"
@@ -63,7 +66,7 @@ App {
 	property int    sunrisePerc : 0
 	property int	sunsetPerc : 0
 	
-	property url    pluginUrl : "https://raw.githubusercontent.com/ToonSoftwareCollective/solarpanel-plugins/main/"
+	property url    pluginUrl : "http://localhost/tsc/"
 	
 	
 	property string currentPowerProd : "0"
@@ -93,6 +96,7 @@ App {
 	property date 	twoHoursEarlier
 	
 	property bool 	enableSleep : false
+	property int 	wattPeak : 800		// installed solar peak (Wp): full scale of the "Stroom nu V+P" production bar
 
 	property bool 	enablePolling : true
 	property bool 	showProduction : false
@@ -177,6 +181,9 @@ App {
 		registry.registerWidget("tile", tileUrl3, this, null, {thumbLabel: qsTr("Solar 2 uur"), thumbIcon: thumbnailIcon3, thumbCategory: "general", thumbWeight: 30, baseTileWeight: 10, thumbIconVAlignment: "center"});
 		registry.registerWidget("tile", tileUrl5, this, null, {thumbLabel: qsTr("Eigen verbruik"), thumbIcon: thumbnailIcon2, thumbCategory: "general", thumbWeight: 30, baseTileWeight: 10, thumbIconVAlignment: "center"});			
 		registry.registerWidget("tile", tileUrl6, this, null, {thumbLabel: qsTr("Stroom nu++"), thumbIcon: thumbnailIcon2, thumbCategory: "general", thumbWeight: 30, baseTileWeight: 10, thumbIconVAlignment: "center"});
+		registry.registerWidget("tile", grafiekTileUrl, this, null, {thumbLabel: qsTr("Grafiek V+P"), thumbIcon: thumbnailIcon2, thumbCategory: "general", thumbWeight: 30, baseTileWeight: 10, thumbIconVAlignment: "center"});
+		registry.registerWidget("tile", stroominNuTileUrl, this, null, {thumbLabel: qsTr("Stroom nu →"), thumbIcon: thumbnailIcon2, thumbCategory: "general", thumbWeight: 30, baseTileWeight: 10, thumbIconVAlignment: "center"});
+		registry.registerWidget("tile", stroomNuLagenTileUrl, this, null, {thumbLabel: qsTr("Stroom nu V+P"), thumbIcon: thumbnailIcon2, thumbCategory: "general", thumbWeight: 30, baseTileWeight: 10, thumbIconVAlignment: "center"});
 
 		if (debugOutput) registry.registerWidget("tile", tileTestUrl, this, null, {thumbLabel: qsTr("Test"), thumbIcon: thumbnailIcon2, thumbCategory: "general", thumbWeight: 30, baseTileWeight: 10, thumbIconVAlignment: "center"});		
 		
